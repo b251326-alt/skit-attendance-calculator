@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ERP Attendance Manager</title>
+
+<style>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --secondary:#7c3aed;
+
+    --success:#16a34a;
+    --warning:#d97706;
+    --danger:#dc2626;
+
+    --dark:#0f172a;
+    --text:#172033;
+    --muted:#64748b;
+
+    --border:#e2e8f0;
+    --background:#f1f5f9;
+    --white:#ffffff;
+
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+    --shadow-hover:0 18px 45px rgba(15,23,42,.14);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',Arial,sans-serif;
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(37,99,235,.08),
+            transparent 35%
+        ),
+        var(--background);
+
+    color:var(--text);
+    min-height:100vh;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header{
+    position:relative;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #020617 0%,
+            #0f172a 45%,
+            #1e3a8a 100%
+        );
+
+    color:white;
+    padding:42px 20px 50px;
+    text-align:center;
+
+    box-shadow:
+        0 10px 40px rgba(15,23,42,.25);
+}
+
+header::before{
+    content:"";
+    position:absolute;
+
+    width:300px;
+    height:300px;
+
+    border-radius:50%;
+
+    background:rgba(59,130,246,.15);
+
+    top:-150px;
+    left:-80px;
+
+    filter:blur(10px);
+}
+
+header::after{
+    content:"";
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    background:rgba(124,58,237,.14);
+
+    bottom:-200px;
+    right:-100px;
+
+    filter:blur(10px);
+}
+
+header h1{
+    position:relative;
+    z-index:2;
+
+    font-size:34px;
+    font-weight:800;
+
+    letter-spacing:-.8px;
+
+    margin-bottom:10px;
+
+    text-shadow:
+        0 3px 15px rgba(0,0,0,.25);
+}
+
+header p{
+    position:relative;
+    z-index:2;
+
+    color:#cbd5e1;
+
+    font-size:15px;
+    font-weight:500;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.container{
+    width:100%;
+    max-width:1250px;
+
+    margin:-25px auto 50px;
+
+    padding:0 20px;
+
+    position:relative;
+    z-index:5;
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.card{
+    position:relative;
+
+    background:rgba(255,255,255,.96);
+
+    border:1px solid rgba(226,232,240,.9);
+
+    border-radius:22px;
+
+    padding:28px;
+
+    margin-bottom:25px;
+
+    box-shadow:var(--shadow);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+
+    backdrop-filter:blur(10px);
+}
+
+.card:hover{
+    transform:translateY(-2px);
+
+    box-shadow:var(--shadow-hover);
+
+    border-color:#d5deeb;
+}
+
+
+/* =====================================================
+   CARD TITLE
+===================================================== */
+
+.card-title{
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:22px;
+}
+
+.card-title span{
+    width:42px;
+    height:42px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #e0e7ff
+        );
+
+    font-size:20px;
+
+    box-shadow:
+        inset 0 0 0 1px #dbeafe;
+}
+
+.card-title h2{
+    font-size:21px;
+    font-weight:800;
+
+    color:var(--dark);
+
+    letter-spacing:-.3px;
+}
+
+
+/* =====================================================
+   TEXTAREA
+===================================================== */
+
+textarea{
+    width:100%;
+    min-height:235px;
+
+    padding:18px;
+
+    resize:vertical;
+
+    border:2px solid var(--border);
+
+    border-radius:15px;
+
+    background:#f8fafc;
+
+    color:#1e293b;
+
+    font-family:'Inter',Arial,sans-serif;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+    outline:none;
+
+    transition:.2s;
+}
+
+textarea::placeholder{
+    color:#94a3b8;
+}
+
+textarea:hover{
+    border-color:#cbd5e1;
+}
+
+textarea:focus{
+    background:white;
+
+    border-color:var(--primary);
+
+    box-shadow:
+        0 0 0 4px rgba(37,99,235,.10);
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.buttons{
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+    margin-top:16px;
+}
+
+button{
+    position:relative;
+
+    border:none;
+
+    padding:13px 20px;
+
+    border-radius:11px;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    transition:.2s;
+
+    overflow:hidden;
+}
+
+button:hover{
+    transform:translateY(-2px);
+
+    filter:brightness(1.05);
+}
+
+button:active{
+    transform:translateY(0);
+}
+
+.calculate{
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    color:white;
+
+    box-shadow:
+        0 7px 18px rgba(37,99,235,.25);
+}
+
+.sample{
+    background:
+        linear-gradient(
+            135deg,
+            #16a34a,
+            #15803d
+        );
+
+    color:white;
+}
+
+.clear{
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+
+    color:white;
+}
+
+
+/* =====================================================
+   INFO
+===================================================== */
+
+.info{
+    margin-top:18px;
+
+    padding:16px 18px;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #f5f3ff
+        );
+
+    border:1px solid #dbeafe;
+
+    border-left:5px solid var(--primary);
+
+    color:#475569;
+
+    font-size:13px;
+
+    line-height:1.6;
+}
+
+.info b{
+    color:#1e40af;
+}
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.summary{
+    display:grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:16px;
+}
+
+.summary-box{
+    position:relative;
+
+    overflow:hidden;
+
+    padding:22px 16px;
+
+    text-align:center;
+
+    border-radius:17px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f8fafc
+        );
+
+    border:1px solid var(--border);
+
+    box-shadow:
+        0 4px 15px rgba(15,23,42,.04);
+
+    transition:.25s;
+}
+
+.summary-box:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 12px 28px rgba(15,23,42,.10);
+}
+
+.summary-box .icon{
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    width:45px;
+    height:45px;
+
+    border-radius:13px;
+
+    background:#eff6ff;
+
+    font-size:21px;
+
+    margin-bottom:7px;
+}
+
+.summary-box h3{
+    margin-top:3px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    color:var(--muted);
+
+    text-transform:uppercase;
+
+    letter-spacing:.4px;
+}
+
+.summary-box strong{
+    display:block;
+
+    margin-top:8px;
+
+    font-size:26px;
+
+    font-weight:800;
+
+    color:var(--dark);
+}
+
+
+/* BUNK CARD */
+
+.summary-box:last-child{
+    background:
+        linear-gradient(
+            145deg,
+            #fff7ed,
+            #fffbeb
+        );
+
+    border-color:#fed7aa;
+}
+
+.summary-box:last-child .icon{
+    background:#ffedd5;
+}
+
+.summary-box:last-child strong{
+    color:#c2410c;
+}
+
+
+/* =====================================================
+   OVERALL PROGRESS
+===================================================== */
+
+.overall-progress{
+    margin-top:25px;
+
+    padding:22px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #eef2ff
+        );
+
+    border:1px solid #e2e8f0;
+}
+
+.progress-top{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:12px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    color:#475569;
+}
+
+#progressText{
+    color:var(--primary);
+
+    font-size:15px;
+}
+
+.progress{
+    width:100%;
+
+    height:13px;
+
+    background:#e2e8f0;
+
+    border-radius:50px;
+
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+
+    border-radius:50px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #22c55e,
+            #16a34a
+        );
+
+    transition:
+        width .8s ease;
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.search{
+    width:100%;
+
+    padding:14px 17px;
+
+    margin-bottom:18px;
+
+    border:2px solid var(--border);
+
+    border-radius:12px;
+
+    outline:none;
+
+    background:#f8fafc;
+
+    color:#172033;
+
+    font-family:inherit;
+
+    font-size:14px;
+
+    transition:.2s;
+}
+
+.search:focus{
+    background:white;
+
+    border-color:var(--primary);
+
+    box-shadow:
+        0 0 0 4px rgba(37,99,235,.09);
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-wrap{
+    width:100%;
+
+    overflow-x:auto;
+
+    border-radius:14px;
+
+    border:1px solid var(--border);
+
+    scrollbar-width:thin;
+}
+
+table{
+    width:100%;
+
+    border-collapse:separate;
+
+    border-spacing:0;
+
+    min-width:1100px;
+
+    background:white;
+}
+
+th{
+    position:sticky;
+
+    top:0;
+
+    z-index:2;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #1e293b
+        );
+
+    color:white;
+
+    padding:16px 12px;
+
+    text-align:left;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.4px;
+
+    white-space:nowrap;
+}
+
+th:first-child{
+    border-radius:13px 0 0 0;
+}
+
+th:last-child{
+    border-radius:0 13px 0 0;
+}
+
+td{
+    padding:16px 12px;
+
+    border-bottom:1px solid #eef2f7;
+
+    vertical-align:middle;
+
+    font-size:13px;
+
+    color:#475569;
+}
+
+tbody tr:hover td{
+    background:#f8fafc;
+}
+
+tbody tr:last-child td{
+    border-bottom:none;
+}
+
+
+/* =====================================================
+   SUBJECT
+===================================================== */
+
+.subject-name{
+    color:#172033;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    line-height:1.5;
+
+    max-width:270px;
+}
+
+.subject-code{
+    margin-top:5px;
+
+    display:inline-block;
+
+    padding:3px 7px;
+
+    border-radius:5px;
+
+    background:#f1f5f9;
+
+    color:#64748b;
+
+    font-size:10px;
+
+    font-weight:600;
+}
+
+
+/* =====================================================
+   PERCENTAGE
+===================================================== */
+
+.percent{
+    font-size:14px;
+
+    font-weight:800;
+
+    color:#172033;
+
+    white-space:nowrap;
+}
+
+.small-progress{
+    width:95px;
+
+    height:6px;
+
+    margin-top:7px;
+
+    background:#e2e8f0;
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.small-progress-bar{
+    height:100%;
+
+    border-radius:20px;
+
+    transition:width .5s ease;
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status{
+    font-size:12px;
+
+    font-weight:800;
+
+    white-space:nowrap;
+}
+
+.status.safe{
+    color:#15803d;
+
+    background:#ecfdf5;
+
+    padding:7px 10px;
+
+    border-radius:8px;
+}
+
+.status.careful{
+    color:#b45309;
+
+    background:#fffbeb;
+
+    padding:7px 10px;
+
+    border-radius:8px;
+}
+
+.status.low{
+    color:#b91c1c;
+
+    background:#fef2f2;
+
+    padding:7px 10px;
+
+    border-radius:8px;
+}
+
+
+/* =====================================================
+   BUNK
+===================================================== */
+
+.bunk-box{
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:8px 11px;
+
+    min-width:75px;
+
+    border-radius:9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #dbeafe
+        );
+
+    color:#1d4ed8;
+
+    border:1px solid #bfdbfe;
+
+    font-size:12px;
+
+    font-weight:800;
+
+    white-space:nowrap;
+}
+
+
+/* =====================================================
+   NEED ATTEND
+===================================================== */
+
+.need-box{
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:8px 11px;
+
+    border-radius:9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fef2f2,
+            #fee2e2
+        );
+
+    color:#b91c1c;
+
+    border:1px solid #fecaca;
+
+    font-size:12px;
+
+    font-weight:800;
+
+    white-space:nowrap;
+}
+
+
+/* =====================================================
+   NO BUNK
+===================================================== */
+
+.no-bunk{
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:8px 11px;
+
+    border-radius:9px;
+
+    background:#f8fafc;
+
+    color:#94a3b8;
+
+    border:1px solid #e2e8f0;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+    margin-top:10px;
+
+    padding:30px 20px;
+
+    text-align:center;
+
+    color:#64748b;
+
+    font-size:12px;
+
+    border-top:1px solid #e2e8f0;
+
+    background:rgba(255,255,255,.7);
+}
+
+.hidden{
+    display:none !important;
+}
+
+::selection{
+    background:#bfdbfe;
+
+    color:#1e3a8a;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1000px){
+
+    .summary{
+        grid-template-columns:
+            repeat(3,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    header{
+        padding:32px 16px 42px;
+    }
+
+    header h1{
+        font-size:25px;
+    }
+
+    header p{
+        font-size:13px;
+
+        line-height:1.5;
+    }
+
+    .container{
+        padding:0 12px;
+
+        margin-top:-20px;
+    }
+
+    .card{
+        padding:19px;
+
+        border-radius:17px;
+
+        margin-bottom:18px;
+    }
+
+    .card-title{
+        margin-bottom:17px;
+    }
+
+    .card-title h2{
+        font-size:18px;
+    }
+
+    .card-title span{
+        width:38px;
+
+        height:38px;
+    }
+
+    textarea{
+        min-height:210px;
+
+        font-size:13px;
+    }
+
+    .summary{
+        grid-template-columns:
+            repeat(2,1fr);
+
+        gap:10px;
+    }
+
+    .summary-box{
+        padding:17px 8px;
+
+        border-radius:14px;
+    }
+
+    .summary-box strong{
+        font-size:22px;
+    }
+
+    .summary-box h3{
+        font-size:10px;
+    }
+
+    .summary-box .icon{
+        width:38px;
+
+        height:38px;
+
+        font-size:18px;
+    }
+
+    .overall-progress{
+        padding:17px;
+    }
+
+}
+
+@media(max-width:430px){
+
+    header h1{
+        font-size:22px;
+    }
+
+    header p{
+        font-size:12px;
+    }
+
+    .container{
+        padding:0 9px;
+    }
+
+    .card{
+        padding:15px;
+
+        border-radius:15px;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    button{
+        width:100%;
+
+        padding:13px;
+    }
+
+    .summary{
+        gap:8px;
+    }
+
+    .summary-box{
+        padding:14px 5px;
+    }
+
+    .summary-box strong{
+        font-size:20px;
+    }
+
+    .summary-box h3{
+        font-size:9px;
+    }
+
+    .info{
+        font-size:12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📊 ERP Attendance Manager</h1>
+    <p>Paste your ERP report and instantly check your attendance & bunk limit</p>
+</header>
+
+
+<div class="container">
+
+
+<!-- INPUT -->
+
+<div class="card">
+
+    <div class="card-title">
+        <span>📋</span>
+        <h2>Paste ERP Attendance Report</h2>
+    </div>
+
+    <textarea
+        id="inputData"
+        placeholder="ERP → Attendance Report → Copy → yahan Paste karo..."
+    ></textarea>
+
+    <div class="buttons">
+
+        <button
+            class="calculate"
+            onclick="calculateAttendance()">
+            📊 Calculate Attendance
+        </button>
+
+        <button
+            class="sample"
+            onclick="loadSample()">
+            🧪 Load Sample
+        </button>
+
+        <button
+            class="clear"
+            onclick="clearData()">
+            🗑 Clear
+        </button>
+
+    </div>
+
+    <div class="info">
+        <b>How to use:</b>
+        ERP me Attendance Report open karo →
+        <b>Copy</b> dabao → yahan paste karo →
+        <b>Calculate Attendance</b>.
+    </div>
+
+</div>
+
+
+<!-- RESULTS -->
+
+<div id="resultSection" class="hidden">
+
+
+<!-- SUMMARY -->
+
+<div class="card">
+
+    <div class="card-title">
+
+        <span>📈</span>
+
+        <h2>Overall Attendance</h2>
+
+    </div>
+
+
+    <div class="summary">
+
+
+        <div class="summary-box">
+
+            <div class="icon">📊</div>
+
+            <h3>Overall</h3>
+
+            <strong id="overall">0%</strong>
+
+        </div>
+
+
+        <div class="summary-box">
+
+            <div class="icon">📚</div>
+
+            <h3>Total Subjects</h3>
+
+            <strong id="subjects">0</strong>
+
+        </div>
+
+
+        <div class="summary-box">
+
+            <div class="icon">✅</div>
+
+            <h3>Total Present</h3>
+
+            <strong id="present">0</strong>
+
+        </div>
+
+
+        <div class="summary-box">
+
+            <div class="icon">❌</div>
+
+            <h3>Total Absent</h3>
+
+            <strong id="absent">0</strong>
+
+        </div>
+
+
+        <div class="summary-box">
+
+            <div class="icon">🛑</div>
+
+            <h3>Bunk Left Till 75%</h3>
+
+            <strong id="overallBunk">0</strong>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="overall-progress">
+
+        <div class="progress-top">
+
+            <span>
+                Current Attendance
+            </span>
+
+            <span id="progressText">
+                0%
+            </span>
+
+        </div>
+
+
+        <div class="progress">
+
+            <div
+                id="overallBar"
+                class="progress-bar"
+                style="width:0%">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SUBJECT TABLE -->
+
+<div class="card">
+
+    <div class="card-title">
+
+        <span>📚</span>
+
+        <h2>Subject-wise Attendance</h2>
+
+    </div>
+
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="🔎 Search subject or code..."
+        oninput="filterTable()"
+    >
+
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Subject</th>
+
+                    <th>Type</th>
+
+                    <th>Total</th>
+
+                    <th>Present</th>
+
+                    <th>Absent</th>
+
+                    <th>Attendance</th>
+
+                    <th>Status</th>
+
+                    <th>Bunk Left Till 75%</th>
+
+                    <th>Need Attend</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="tableBody"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<footer>
+
+    ERP Attendance Manager
+    •
+    75% Attendance Calculator
+
+</footer>
+
+
+
+<script>
+
+/* =====================================================
+   DATA
+===================================================== */
+
+let attendanceData = [];
+
+
+/* =====================================================
+   SAMPLE
+===================================================== */
+
+function loadSample(){
+
+const sample = `Attendance Report
+
+# Subject Code Subject Subject Type Present OD Makeup Absent Percentage
+1 CSUL301 Data Structures and Algorithms Lecture 13 0 0 1 92.86
+2 CSUL302 Operating System Lecture 11 0 0 1 91.67
+3 CSUL303 Software Engineering and Project Management Lecture 12 0 0 2 85.71
+4 CSUL304 Digital Electronics Lecture 8 0 0 4 66.67
+5 CSUP320 Data Structures and Algorithms Lab Lab 16 0 0 0 100.00
+6 CSUP321 Programming in Java Lab Lab 12 0 0 2 85.71
+7 CSUP322 Software Engineering Lab Lab 15 0 0 0 100.00
+8 CSUP323 Digital Electronics Lab Lab 12 0 0 3 80.00
+9 CSUT330 Industrial Training Lab 4 0 0 0 100.00
+10 HSUL301 Managerial Economics and Financial Accounting Lecture 5 0 0 1 83.33
+11 MAUL301 Statistics and Probability Theory Lecture 11 0 0 3 78.57
+12 NU99.5 Soft Skills Training Lab 3 0 0 1 75.00`;
+
+document.getElementById("inputData").value = sample;
+
+calculateAttendance();
+
+}
+
+
+/* =====================================================
+   CLEAR
+===================================================== */
+
+function clearData(){
+
+document.getElementById("inputData").value = "";
+
+document
+.getElementById("resultSection")
+.classList.add("hidden");
+
+localStorage.removeItem("attendanceReport");
+
+attendanceData = [];
+
+}
+
+
+/* =====================================================
+   CALCULATE
+===================================================== */
+
+function calculateAttendance(){
+
+const text =
+document.getElementById("inputData")
+.value
+.trim();
+
+
+if(!text){
+
+alert(
+"Pehle ERP attendance report paste karo."
+);
+
+return;
+
+}
+
+
+localStorage.setItem(
+"attendanceReport",
+text
+);
+
+
+attendanceData =
+parseAttendance(text);
+
+
+if(attendanceData.length === 0){
+
+alert(
+"Attendance data nahi mila. ERP ka complete report paste karo."
+);
+
+return;
+
+}
+
+
+showResults();
+
+}
+
+
+/* =====================================================
+   PARSE ERP
+===================================================== */
+
+function parseAttendance(text){
+
+const lines =
+text.split(/\r?\n/);
+
+const data = [];
+
+
+for(let line of lines){
+
+line = line.trim();
+
+if(!line) continue;
+
+
+let parts =
+line.split(/\t+/);
+
+
+if(parts.length < 9){
+
+parts =
+line.split(/\s{2,}/);
+
+}
+
+
+if(parts.length < 9)
+continue;
+
+
+const percentage =
+parseFloat(
+parts[parts.length - 1]
+);
+
+
+const absent =
+parseInt(
+parts[parts.length - 2]
+);
+
+
+const makeup =
+parseInt(
+parts[parts.length - 3]
+);
+
+
+const od =
+parseInt(
+parts[parts.length - 4]
+);
+
+
+const present =
+parseInt(
+parts[parts.length - 5]
+);
+
+
+if(
+isNaN(present) ||
+isNaN(absent) ||
+isNaN(percentage)
+){
+
+continue;
+
+}
+
+
+const code =
+parts[1] || "";
+
+
+const type =
+parts[parts.length - 6] || "";
+
+
+const subject =
+parts
+.slice(2,parts.length - 6)
+.join(" ")
+.trim();
+
+
+if(!subject)
+continue;
+
+
+data.push({
+
+code:code,
+
+subject:subject,
+
+type:type,
+
+present:present,
+
+od:isNaN(od) ? 0 : od,
+
+makeup:isNaN(makeup) ? 0 : makeup,
+
+absent:absent,
+
+percentage:percentage
+
+});
+
+}
+
+
+return data;
+
+}
+
+
+/* =====================================================
+   SHOW RESULTS
+===================================================== */
+
+function showResults(){
+
+document
+.getElementById("resultSection")
+.classList
+.remove("hidden");
+
+
+let totalPresent = 0;
+
+let totalAbsent = 0;
+
+
+attendanceData.forEach(item => {
+
+totalPresent += item.present;
+
+totalAbsent += item.absent;
+
+});
+
+
+const totalClasses =
+totalPresent + totalAbsent;
+
+
+const overall =
+totalClasses > 0
+?
+(totalPresent / totalClasses) * 100
+:
+0;
+
+
+/* Overall bunk */
+
+let overallBunk = 0;
+
+
+if(overall >= 75){
+
+overallBunk =
+Math.floor(
+(totalPresent / 0.75)
+-
+totalClasses
++
+0.000001
+);
+
+if(overallBunk < 0)
+overallBunk = 0;
+
+}
+
+
+/* Display */
+
+document
+.getElementById("overall")
+.innerText =
+overall.toFixed(2) + "%";
+
+
+document
+.getElementById("subjects")
+.innerText =
+attendanceData.length;
+
+
+document
+.getElementById("present")
+.innerText =
+totalPresent;
+
+
+document
+.getElementById("absent")
+.innerText =
+totalAbsent;
+
+
+document
+.getElementById("overallBunk")
+.innerText =
+overallBunk;
+
+
+document
+.getElementById("progressText")
+.innerText =
+overall.toFixed(2) + "%";
+
+
+/* Progress */
+
+const bar =
+document.getElementById("overallBar");
+
+
+bar.style.width =
+Math.min(overall,100) + "%";
+
+
+if(overall < 75){
+
+bar.style.background =
+"linear-gradient(90deg,#ef4444,#dc2626)";
+
+}
+else if(overall < 85){
+
+bar.style.background =
+"linear-gradient(90deg,#f59e0b,#d97706)";
+
+}
+else{
+
+bar.style.background =
+"linear-gradient(90deg,#22c55e,#16a34a)";
+
+}
+
+
+createTable(attendanceData);
+
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+function createTable(data){
+
+const tbody =
+document.getElementById("tableBody");
+
+
+tbody.innerHTML = "";
+
+
+data.forEach((item,index)=>{
+
+
+const P = item.present;
+
+const A = item.absent;
+
+const total = P + A;
+
+
+const percentage =
+total > 0
+?
+(P / total) * 100
+:
+0;
+
+
+/* Maximum bunk */
+
+let maxBunk = 0;
+
+
+if(percentage >= 75){
+
+maxBunk =
+Math.floor(
+(P / 0.75)
+-
+total
++
+0.000001
+);
+
+if(maxBunk < 0)
+maxBunk = 0;
+
+}
+
+
+/* Need attend */
+
+let needAttend = 0;
+
+
+if(percentage < 75){
+
+needAttend =
+Math.ceil(
+(3 * A) - P
+);
+
+if(needAttend < 0)
+needAttend = 0;
+
+}
+
+
+/* Status */
+
+let status = "";
+
+let statusClass = "";
+
+
+if(percentage >= 85){
+
+status = "🟢 Safe";
+
+statusClass = "safe";
+
+}
+else if(percentage >= 75){
+
+status = "🟡 Careful";
+
+statusClass = "careful";
+
+}
+else{
+
+status = "🔴 Low";
+
+statusClass = "low";
+
+}
+
+
+/* Bunk */
+
+let bunkHTML = "";
+
+
+if(percentage >= 75){
+
+bunkHTML =
+
+`<span class="bunk-box">
+${maxBunk}
+class${maxBunk !== 1 ? "es" : ""}
+</span>`;
+
+}
+else{
+
+bunkHTML =
+
+`<span class="no-bunk">
+No bunk
+</span>`;
+
+}
+
+
+/* Need */
+
+let needHTML = "";
+
+
+if(percentage < 75){
+
+needHTML =
+
+`<span class="need-box">
+Attend ${needAttend}
+</span>`;
+
+}
+else{
+
+needHTML =
+
+`<span class="no-bunk">
+0
+</span>`;
+
+}
+
+
+/* Progress color */
+
+let progressColor;
+
+
+if(percentage < 75){
+
+progressColor = "#ef4444";
+
+}
+else if(percentage < 85){
+
+progressColor = "#f59e0b";
+
+}
+else{
+
+progressColor = "#22c55e";
+
+}
+
+
+/* Row */
+
+const row =
+document.createElement("tr");
+
+
+row.innerHTML = `
+
+<td>
+${index + 1}
+</td>
+
+
+<td>
+
+<div class="subject-name">
+
+${item.subject}
+
+</div>
+
+<div class="subject-code">
+
+${item.code}
+
+</div>
+
+</td>
+
+
+<td>
+${item.type}
+</td>
+
+
+<td>
+${total}
+</td>
+
+
+<td>
+${P}
+</td>
+
+
+<td>
+${A}
+</td>
+
+
+<td>
+
+<div class="percent">
+
+${percentage.toFixed(2)}%
+
+</div>
+
+
+<div class="small-progress">
+
+<div
+class="small-progress-bar"
+style="
+width:${Math.min(percentage,100)}%;
+background:${progressColor};
+">
+
+</div>
+
+</div>
+
+</td>
+
+
+<td
+class="status ${statusClass}">
+
+${status}
+
+</td>
+
+
+<td>
+
+${bunkHTML}
+
+</td>
+
+
+<td>
+
+${needHTML}
+
+</td>
+
+`;
+
+
+tbody.appendChild(row);
+
+});
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function filterTable(){
+
+const search =
+document
+.getElementById("search")
+.value
+.toLowerCase();
+
+
+const rows =
+document.querySelectorAll(
+"#tableBody tr"
+);
+
+
+rows.forEach(row=>{
+
+const text =
+row.innerText.toLowerCase();
+
+
+row.style.display =
+text.includes(search)
+?
+""
+:
+"none";
+
+});
+
+}
+
+
+/* =====================================================
+   AUTO LOAD
+===================================================== */
+
+window.onload = function(){
+
+const saved =
+localStorage.getItem(
+"attendanceReport"
+);
+
+
+if(saved){
+
+document
+.getElementById("inputData")
+.value = saved;
+
+
+calculateAttendance();
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
